@@ -1,8 +1,8 @@
 # Datheon Python Programming Internship
 
-Naqash Naveed · Tasks 1, 2 and 3
+Naqash Naveed · Tasks 1, 2, 3 and 4
 
-All three programs run in a terminal using Python 3.8 or later. They use only the Python standard library and work offline. Download and extract the repository or clone it, then open a terminal in the project folder. On Windows, you can replace `python3` with `py`.
+All four programs run in a terminal using Python 3.8 or later. They use only the Python standard library and work offline. Download and extract the repository or clone it, then open a terminal in the project folder. On Windows, you can replace `python3` with `py`.
 
 ## Task 1 · [Hangman](task_1_hangman/hangman.py)
 
@@ -65,6 +65,26 @@ The organizer scans one folder by default. Add `--recursive` to both commands to
 
 The script skips category folders, hidden entries, symbolic links, common unfinished downloads and itself. If a destination already contains `photo.jpg`, the next copy becomes `photo (1).jpg`. Permission errors appear in the terminal and other files continue processing. The final line counts planned or completed moves, skipped entries and errors.
 
+## Task 4 · [Rule-based support chatbot](task_4_chatbot/chatbot.py)
+
+```sh
+python3 task_4_chatbot/chatbot.py
+```
+
+Paper Lane is a fictional stationery shop. Its prices, products and policies are examples stored in Python dictionaries. The chatbot uses regular expressions to match keywords, answers multiple questions in one message and remembers products within a session.
+
+Try these messages in sequence.
+
+| You type | What happens |
+| --- | --- |
+| What are your hours and return policy? | The bot answers both questions. |
+| How much is a notebook? | It quotes PKR 650. |
+| What colours does it come in? | It remembers the notebook and offers navy or green. |
+| And the pen? | It switches to the pen and offers black or blue. |
+| bye | The session ends. |
+
+Type `help` for topics. Unknown questions bring up suggestions. Use `bye`, `exit` or `quit` to leave. The program runs offline and keeps no chat log.
+
 ## Tests
 
 ```sh
@@ -74,3 +94,5 @@ python3 -m unittest discover -s tests -v
 The [tests](tests/test_tasks.py) cover both game outcomes, all seven drawing stages, repeated guesses, invalid inputs, repeated purchases, portfolio totals and CSV output. They write reports to temporary folders.
 
 [Organizer tests](tests/test_organizer.py) use temporary folders to check preview mode, sorting, duplicate names, recursion, permission failures and blocked destinations.
+
+[Chatbot tests](tests/test_chatbot.py) check combined questions, follow-ups, clarification, unrecognized input and clean exits.
