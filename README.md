@@ -1,8 +1,8 @@
 # Datheon Python Programming Internship
 
-Naqash Naveed · Tasks 1 and 2
+Naqash Naveed · Tasks 1, 2 and 3
 
-Both programs run in a terminal using Python 3.8 or later. They use only the Python standard library and work offline. Download and extract the repository or clone it, then open a terminal in the project folder. On Windows, you can replace `python3` with `py`.
+All three programs run in a terminal using Python 3.8 or later. They use only the Python standard library and work offline. Download and extract the repository or clone it, then open a terminal in the project folder. On Windows, you can replace `python3` with `py`.
 
 ## Task 1 · [Hangman](task_1_hangman/hangman.py)
 
@@ -38,6 +38,33 @@ The program groups purchases by ticker in a dictionary and uses decimal arithmet
 
 Each completed run replaces [portfolio_summary.csv](task_2_portfolio/portfolio_summary.csv) beside the script. The included report uses the example above. An empty run leaves the file unchanged. Each run also appends a timestamped copy to a local `portfolio_history.csv` file, which Git ignores. Use sample holdings if you plan to publish the report.
 
+## Task 3 · [Automated file organizer](task_3_organizer/organizer.py)
+
+Start with a test folder containing copies of a few files. On macOS, the following command previews a folder named `SortDemo` on your Desktop. Replace the path with your own folder if needed.
+
+```sh
+python3 task_3_organizer/organizer.py "$HOME/Desktop/SortDemo"
+```
+
+Review the source and destination printed for each file. To move the files, run the same command with `--apply`.
+
+```sh
+python3 task_3_organizer/organizer.py "$HOME/Desktop/SortDemo" --apply
+```
+
+| Folder | Example extensions |
+| --- | --- |
+| Documents | .pdf, .docx, .csv |
+| Images | .jpg, .png, .heic |
+| Videos | .mp4, .mov |
+| Archives | .zip, .tar, .gz |
+| Code | .py, .cpp, .js |
+| Other | Unrecognized extensions and files without an extension |
+
+The organizer scans one folder by default. Add `--recursive` to both commands to sort nested folders in place. Each folder gets its own categories as needed. Avoid sorting project folders or installed apps because moving files can break their internal paths.
+
+The script skips category folders, hidden entries, symbolic links, common unfinished downloads and itself. If a destination already contains `photo.jpg`, the next copy becomes `photo (1).jpg`. Permission errors appear in the terminal and other files continue processing. The final line counts planned or completed moves, skipped entries and errors.
+
 ## Tests
 
 ```sh
@@ -45,3 +72,5 @@ python3 -m unittest discover -s tests -v
 ```
 
 The [tests](tests/test_tasks.py) cover both game outcomes, all seven drawing stages, repeated guesses, invalid inputs, repeated purchases, portfolio totals and CSV output. They write reports to temporary folders.
+
+[Organizer tests](tests/test_organizer.py) use temporary folders to check preview mode, sorting, duplicate names, recursion, permission failures and blocked destinations.
