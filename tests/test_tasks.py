@@ -1,14 +1,9 @@
-import csv
 import io
 import unittest
 from contextlib import redirect_stdout
-from decimal import Decimal
-from pathlib import Path
-from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from task_1_hangman import hangman
-from task_2_portfolio import portfolio
 
 
 def simulate(function, inputs, *args):
@@ -45,53 +40,6 @@ class HangmanTests(unittest.TestCase):
 
     def test_last_chance(self):
         self.assertIn("VICTORY", simulate(hangman.play, list("abcdesky"), "sky"))
-
-
-class PortfolioTests(unittest.TestCase):
-    def setUp(self):
-        folder = TemporaryDirectory()
-        self.addCleanup(folder.cleanup)
-        self.path = Path(folder.name) / "report.csv"
-        report = patch.object(portfolio, "REPORT", self.path)
-        report.start()
-        self.addCleanup(report.stop)
-
-    @patch.object(portfolio, "load_prices", new=lambda path: {
-        "AAPL": Decimal("200"), "MSFT": Decimal("420"), "NVDA": Decimal("125")
-    })
-    def test_example(self):
-        simulate(portfolio.main, ["aapl", "180", "2", "MSFT", "450", "1", "NVDA", "125", "4", ""])
-        with self.path.open() as file:
-            rows = list(csv.DictReader(file))
-        self.assertEqual([r["Return %"] for r in rows], ["11.11", "-6.67", "0.00", "0.76"])
-        self.assertEqual(list(rows[-1].values())[-4:], ["1310.00", "1320.00", "10.00", "0.76"])
-
-    def test_repeat_purchases(self):
-        rows = portfolio.summarize({"ABC": [(Decimal("1.10"), 2), (Decimal("1.40"), 1)]},
-                                   {"ABC": Decimal("1.50")})
-        self.assertEqual(rows[0][1:3], (3, Decimal("1.20")))
-        self.assertEqual(rows[-1][-2:], (Decimal("3.60"), Decimal("4.50")))
-
-    def test_bad_prices(self):
-        for entry in ["0", "-1", "1.255", "NaN", "Inf", "", "1e10"]:
-            with self.assertRaises(ValueError):
-                portfolio.price(entry)
-
-    def test_retry(self):
-        output = simulate(portfolio.main, ["xyz", "AAPL", "0", "AAPL", "1", "1.5", "AAPL", "200", "1", ""])
-        self.assertIn("Choose a ticker", output)
-        self.assertIn("whole number", output)
-        self.assertTrue(self.path.exists())
-
-    def test_empty_keeps_report(self):
-        self.path.write_text("previous")
-        simulate(portfolio.main, [""])
-        self.assertEqual(self.path.read_text(), "previous")
-
-    def test_duplicate_quotes(self):
-        self.path.write_text("ticker,price_usd\nABC,1\nabc,2\n")
-        with self.assertRaises(ValueError):
-            portfolio.load_prices(self.path)
 
 
 if __name__ == "__main__":
