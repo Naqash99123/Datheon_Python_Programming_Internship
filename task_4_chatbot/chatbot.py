@@ -55,8 +55,11 @@ class Chatbot:
         answers = [answer for pattern, answer in FAQ.items() if matches(pattern, text)]
         named = [name for name in PRODUCTS if matches(name + "s?", text)]
         # A delivery cost is a shipping question, not a request for an item price.
-        query = re.sub(r"\b(delivery|shipping|postage) (costs?|prices?)\b", r"\1", text)
-        query = re.sub(r"\b(?:how much (?:is |for )?|(?:price|cost) of )(?:the )?(?:delivery|shipping|postage)\b", "", query)
+        shipping = r"(?:delivery|shipping|postage)"
+        query = re.sub(r"\bhow much (?:does )?" + shipping + r" costs?\b", "", text)
+        query = re.sub(r"\bhow much (?:is |for )?(?:the )?" + shipping + r"\b", "", query)
+        query = re.sub(r"\b(?:price|cost) of (?:the )?" + shipping + r"\b", "", query)
+        query = re.sub(r"\b" + shipping + r" (?:costs?|prices?)\b", "", query)
         fields = [key for key, pattern in QUESTIONS.items() if matches(pattern, query)]
         if fields:
             self.questions = fields

@@ -16,6 +16,9 @@ GROUPS = {
 CATEGORY = {ext: group for group, extensions in GROUPS.items()
             for ext in extensions.split()}
 OUTPUTS = {name.lower() for name in GROUPS} | {"other"}
+# Finder displays these directories as single apps, downloads or documents.
+BUNDLES = {".app", ".download", ".pages", ".numbers", ".key", ".photoslibrary",
+           ".bundle", ".framework", ".pkg", ".rtfd"}
 SCRIPT = Path(__file__).resolve()
 
 
@@ -55,7 +58,13 @@ def relocate(source, apply):
 
 
 def organize(root, apply=False, recursive=False):
-    pending = [Path(root)]
+    root = Path(root)
+    location = root.resolve()
+    if root.is_symlink() or any(p.suffix.lower() in BUNDLES
+                                for p in (location, *location.parents)):
+        print(f"ERROR  Refusing linked folder or package | {root}")
+        return 0, 0, 1
+    pending = [root]
     count = skipped = errors = 0
     while pending:
         folder = pending.pop()
@@ -75,7 +84,9 @@ def organize(root, apply=False, recursive=False):
                     skipped += 1
                     continue
                 if entry.is_dir(follow_symlinks=False):
-                    if recursive and entry.name.lower() not in OUTPUTS and not path.is_mount():
+                    if path.suffix.lower() in BUNDLES:
+                        skipped += 1
+                    elif recursive and entry.name.lower() not in OUTPUTS and not path.is_mount():
                         pending.append(path)
                     continue
                 if (entry.name.lower() in OUTPUTS or not entry.is_file(follow_symlinks=False) or path.resolve() == SCRIPT
@@ -101,7 +112,10 @@ def main():
     parser.add_argument("--apply", action="store_true", help="Move files after previewing separately")
     parser.add_argument("--recursive", action="store_true", help="Sort subfolders in place too")
     args = parser.parse_args()
-    root = args.folder.expanduser().resolve()
+    selected = args.folder.expanduser()
+    if selected.is_symlink():
+        parser.error("Choose a folder directly instead of a symbolic link.")
+    root = selected.resolve()
     if not root.is_dir() or root in (Path.home().resolve(), Path(root.anchor)):
         parser.error("Choose an existing folder below the filesystem root or home directory.")
     if not args.apply:

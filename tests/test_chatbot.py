@@ -58,3 +58,11 @@ class ChatbotTests(unittest.TestCase):
         reply = self.bot.reply("Price and delivery?")
         self.assertIn("250", reply)
         self.assertIn("200", reply)
+
+    def test_delivery_after_product_question(self):
+        self.bot.reply("How much is a pen?")
+        for question in ["How much does delivery cost?", "How much is the shipping?",
+                         "Cost of postage?", "Delivery price?"]:
+            reply = self.bot.reply(question)
+            self.assertIn("PKR 200", reply)
+            self.assertNotIn("PKR 250", reply)

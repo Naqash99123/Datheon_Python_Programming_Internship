@@ -4,6 +4,13 @@ Naqash Naveed · Tasks 1, 2, 3 and 4
 
 All four programs run in a terminal using Python 3.8 or later. They use only the Python standard library and work offline. Download and extract the repository or clone it, then open a terminal in the project folder. On Windows, you can replace `python3` with `py`.
 
+| Task | Start here | Output |
+| --- | --- | --- |
+| 1 · Hangman | [hangman.py](task_1_hangman/hangman.py) | A terminal game with six chances |
+| 2 · Portfolio | [portfolio.py](task_2_portfolio/portfolio.py) | [Sample CSV report](task_2_portfolio/portfolio_summary.csv) and local history |
+| 3 · File organizer | [organizer.py](task_3_organizer/organizer.py) | Preview by default, file moves with `--apply` |
+| 4 · Support chatbot | [chatbot.py](task_4_chatbot/chatbot.py) | A conversation with a fictional shop |
+
 ## Task 1 · [Hangman](task_1_hangman/hangman.py)
 
 ```sh
@@ -36,7 +43,7 @@ The sample portfolio cost **$1,310** and is worth **$1,320** at the sample price
 
 The program groups purchases by ticker in a dictionary and uses decimal arithmetic. It adds the cost of each purchase before calculating the average buy price. It calculates each return as profit or loss divided by invested capital, multiplied by 100. Fees and dividends are excluded.
 
-Each completed run replaces [portfolio_summary.csv](task_2_portfolio/portfolio_summary.csv) beside the script. The included report uses the example above. An empty run leaves the file unchanged. Each run also appends a timestamped copy to a local `portfolio_history.csv` file, which Git ignores. Use sample holdings if you plan to publish the report.
+Each completed run replaces [portfolio_summary.csv](task_2_portfolio/portfolio_summary.csv) beside the script. The included report uses the example above. An empty run leaves the file unchanged. Each completed run also appends a timestamped copy to a local `portfolio_history.csv` file, which Git ignores. Use sample holdings if you plan to publish the report.
 
 ## Task 3 · [Automated file organizer](task_3_organizer/organizer.py)
 
@@ -63,7 +70,7 @@ python3 task_3_organizer/organizer.py "$HOME/Desktop/SortDemo" --apply
 
 The organizer scans one folder by default. Add `--recursive` to both commands to sort nested folders in place. Each folder gets its own categories as needed. Avoid sorting project folders or installed apps because moving files can break their internal paths.
 
-The script skips category folders, hidden entries, symbolic links, common unfinished downloads and itself. If a destination already contains `photo.jpg`, the next copy becomes `photo (1).jpg`. Permission errors appear in the terminal and other files continue processing. The final line counts planned or completed moves, skipped entries and errors.
+The script skips category folders, hidden entries, symbolic links, common unfinished downloads and itself. Recursive mode also skips common Mac packages such as apps and Photos libraries. If a destination already contains `photo.jpg`, the next copy becomes `photo (1).jpg`. Permission errors appear in the terminal and other files continue processing. The final line counts planned or completed moves, skipped entries and errors.
 
 ## Task 4 · [Rule-based support chatbot](task_4_chatbot/chatbot.py)
 

@@ -72,3 +72,19 @@ class OrganizerTests(unittest.TestCase):
         (self.root / "a.png").touch()
         self.assertEqual(self.sort(), (0, 1, 1))
         self.assertTrue((self.root / "a.png").exists())
+
+    def test_mac_packages_stay_intact(self):
+        for name in ["Demo.app", "Video.download", "Album.photoslibrary"]:
+            folder = self.root / name
+            folder.mkdir()
+            (folder / "data.txt").write_text("original")
+        self.assertEqual(self.sort(recursive=True), (0, 3, 0))
+        for folder in self.root.iterdir():
+            self.assertEqual((folder / "data.txt").read_text(), "original")
+
+    def test_direct_package_selection(self):
+        self.root = self.root / "Demo.app" / "Contents"
+        self.root.mkdir(parents=True)
+        (self.root / "program").touch()
+        self.assertEqual(self.sort(), (0, 0, 1))
+        self.assertTrue((self.root / "program").exists())
